@@ -1,0 +1,47 @@
+services:
+  cowrie:
+    image: cowrie/cowrie:latest
+    container_name: my-honeypot
+    ports:
+      - "2222:2222"
+    volumes:
+      - ./cowrie-logs:/cowrie/cowrie-git/var/log/cowrie
+    restart: always
+    networks:
+      - honeynet
+
+  promtail:
+    image: grafana/promtail:latest
+    container_name: my-log-reader
+    volumes:
+      - ./promtail-config.yaml:/etc/promtail/config.yml
+      - ./cowrie-logs:/var/log/cowrie
+    command: -config.file=/etc/promtail/config.yml
+    restart: always
+    networks:
+      - honeynet
+
+  loki:
+    image: grafana/loki:latest
+    container_name: my-database
+    ports:
+      - "3100:3100"
+    command: -config.file=/etc/loki/local-config.yaml
+    restart: always
+    networks:
+      - honeynet
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: my-dashboard
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    restart: always
+    networks:
+      - honeynet
+
+networks:
+  honeynet:
