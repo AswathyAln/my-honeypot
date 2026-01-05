@@ -2,7 +2,7 @@
 
 ### I turned my Raspberry Pi into a trap for hackers.
 
-![Global Threat Map](https://github.com/AswathyAln/my-honeypot/raw/main/dashboard-map.jpg)
+![Global Threat Map](https://github.com/AswathyAln/my-honeypot/raw/main/dashboard-map.png)
 
 ## 📖 What is this?
 This project is a **Cyber Deception System** (a Honeypot). 
