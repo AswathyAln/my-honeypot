@@ -40,7 +40,7 @@ If you have Docker installed, you can run my exact setup:
 
 ```bash
 # 1. Clone this repo
-git clone [https://github.com/AswathyAln/my-honeypot.git](https://github.com/AswathyAln/my-honeypot.git)
+git clone https://github.com/AswathyAln/my-honeypot.git
 
 # 2. Start the trap
 cd my-honeypot
